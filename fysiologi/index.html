@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDR 131 Fysiologi – Eksamenstrening (150 Spørsmål)</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="badge">UiS • IDR 131</div>
+                <h1>Fysiologi Eksamenstrening</h1>
+            </div>
+            <p class="subtitle">150 flervalgsspørsmål vektet etter undervisningsplanen (Økt 1–18)</p>
+        </header>
+
+        <!-- Start / Setup Screen -->
+        <section id="setup-screen" class="card active-screen">
+            <h2>Velg treningsmodus</h2>
+            <p class="muted-text">Spørsmålene er vektet proporsjonalt etter antall forelesningsøkter i emnet IDR 131.</p>
+            
+            <div class="distribution-grid" id="topic-breakdown">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="controls-box">
+                <div class="control-group">
+                    <label for="topic-select">Tema:</label>
+                    <select id="topic-select">
+                        <option value="ALL">Alle temaer (Vektet etter undervisningsplan – 150 spm)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="length-select">Antall spørsmål:</label>
+                    <select id="length-select">
+                        <option value="15">15 spørsmål (Hurtigtest)</option>
+                        <option value="30">30 spørsmål (Halv prøve)</option>
+                        <option value="60">60 spørsmål (Full prøve)</option>
+                        <option value="150" selected>Alle tilgjengelige (150 spm i full modus)</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="shuffle-questions" checked>
+                        <span>Bland rekkefølgen på spørsmålene</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="instant-feedback" checked>
+                        <span>Vis fasit og forklaring umiddelbart etter hvert svar</span>
+                    </label>
+                </div>
+
+                <button id="start-btn" class="btn btn-primary btn-large">Start Quiz</button>
+            </div>
+        </section>
+
+        <!-- Active Quiz Screen -->
+        <section id="quiz-screen" class="card hidden">
+            <div class="quiz-top-bar">
+                <span id="question-counter" class="counter-pill">Spørsmål 1 / 150</span>
+                <span id="question-topic" class="topic-pill">Sirkulasjonssystemet</span>
+                <span id="score-pill" class="score-pill">Poeng: 0</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="question-box">
+                <h2 id="question-text">Spørsmålstekst laster...</h2>
+            </div>
+
+            <div id="options-container" class="options-grid">
+                <!-- 4 options injected here -->
+            </div>
+
+            <div id="feedback-box" class="feedback-box hidden">
+                <div id="feedback-status" class="feedback-status"></div>
+                <p id="feedback-explanation"></p>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="quit-btn" class="btn btn-ghost">Avslutt</button>
+                <button id="next-btn" class="btn btn-primary hidden">Neste spørsmål &rarr;</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="card hidden">
+            <div class="result-header">
+                <h2>Resultat & Karakterestimat</h2>
+                <div class="score-circle">
+                    <span id="final-percentage">0%</span>
+                    <small id="final-score-text">0 / 0 riktige</small>
+                </div>
+                <div id="grade-badge" class="grade-badge">Karakter: -</div>
+                <p id="grade-description" class="muted-text"></p>
+            </div>
+
+            <h3>Prestasjon per tema</h3>
+            <div id="category-results" class="category-results">
+                <!-- Category breakdown -->
+            </div>
+
+            <div class="review-header">
+                <h3>Gjennomgang av feil besvarte spørsmål</h3>
+                <button id="retry-wrong-btn" class="btn btn-secondary hidden">Øv på feil besvarte spørsmål</button>
+            </div>
+            <div id="wrong-answers-list" class="wrong-answers-list">
+                <!-- Wrong answers injected here -->
+            </div>
+
+            <div class="result-actions">
+                <button id="restart-btn" class="btn btn-primary btn-large">Tilbake til start</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
